@@ -19,14 +19,14 @@ const PYTHON_TEMPLATE_DESCRIPTION = 'This is an empty template.';
 
 const SCAFFOLD_PACKAGE_VERSIONS = {
   createNextApp: '16.2.6',
-  createNuxt: '3.35.2',
+  createNuxt: '3.34.0',
   sv: '0.15.3',
   portless: '^0.13.0',
   nuxtTailwindcss: 'tailwindcss@^4.3.0',
   nuxtTailwindcssVite: '@tailwindcss/vite@^4.3.0',
-  nodeTypes: '@types/node@^25.9.1',
+  nodeTypes: '@types/node@^25.7.0',
   dotenv: 'dotenv@^17.4.2',
-  tsx: 'tsx@^4.22.3',
+  tsx: 'tsx@^4.22.4',
   typescript: 'typescript@^6.0.3',
   svelteAdapterBun: 'svelte-adapter-bun@^1.0.1',
 } as const;
