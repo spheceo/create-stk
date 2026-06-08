@@ -18,8 +18,8 @@ const PYTHON_FASTAPI_TEMPLATE_SOURCE = 'gh:spheceo/python-fast-template';
 const PYTHON_TEMPLATE_DESCRIPTION = 'This is an empty template.';
 
 const SCAFFOLD_PACKAGE_VERSIONS = {
-  createNextApp: '16.2.6',
-  createNuxt: '3.35.2',
+  createNextApp: '16.2.7',
+  createNuxt: '3.21.6',
   sv: '0.15.3',
   portless: '^0.13.0',
   nuxtTailwindcss: 'tailwindcss@^4.3.0',
