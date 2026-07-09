@@ -20,13 +20,13 @@
     "esbuild"
   ],
   "overrides": {
-    "picomatch": "4.0.4",
-    "postcss": "8.5.15",
-    "rollup": "4.60.4",
-    "vite": "8.0.14"
+    "picomatch": "4.0.5",
+    "postcss": "8.5.16",
+    "rollup": "4.62.2",
+    "vite": "8.1.4"
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.0",
-    "turbo": "^2.9.14"
+    "turbo": "^2.10.4"
   }
 }

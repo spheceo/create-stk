@@ -4,6 +4,12 @@
 - Run type-checks after code changes.
 - Do not edit tests unless asked.
 
+## Git workflow
+
+- Commit work locally as changes are completed.
+- Do **not** push to `main` until the user explicitly approves.
+- Only push after approval has been given.
+
 ## Monorepo
 
 - Bun workspace with apps in `apps/*`.

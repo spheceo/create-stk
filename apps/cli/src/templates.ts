@@ -18,22 +18,22 @@ const PYTHON_FASTAPI_TEMPLATE_SOURCE = 'gh:spheceo/python-fast-template';
 const PYTHON_TEMPLATE_DESCRIPTION = 'This is an empty template.';
 
 const SCAFFOLD_PACKAGE_VERSIONS = {
-  createNextApp: '16.2.6',
-  createNuxt: '3.35.2',
-  sv: '0.15.3',
-  portless: '^0.13.0',
-  nuxtTailwindcss: 'tailwindcss@^4.3.0',
-  nuxtTailwindcssVite: '@tailwindcss/vite@^4.3.0',
-  nodeTypes: '@types/node@^25.9.1',
+  createNextApp: '16.2.10',
+  createNuxt: '3.36.1',
+  sv: '0.16.2',
+  portless: '^0.15.1',
+  nuxtTailwindcss: 'tailwindcss@^4.3.2',
+  nuxtTailwindcssVite: '@tailwindcss/vite@^4.3.2',
+  nodeTypes: '@types/node@^25.9.5',
   dotenv: 'dotenv@^17.4.2',
-  tsx: 'tsx@^4.22.3',
+  tsx: 'tsx@^4.23.0',
   typescript: 'typescript@^6.0.3',
   svelteAdapterBun: 'svelte-adapter-bun@^1.0.1',
 } as const;
 
 const ELYSIA_TEMPLATE_DEPENDENCIES = {
   '@elysiajs/static': '^1.4.10',
-  elysia: '^1.4.28',
+  elysia: '^1.4.29',
 } as const;
 
 const BUN_TEMPLATE_DEV_DEPENDENCIES = {
@@ -42,16 +42,16 @@ const BUN_TEMPLATE_DEV_DEPENDENCIES = {
 } as const;
 
 const SERVERLESS_PLAYWRIGHT_TEMPLATE_DEPENDENCIES = {
-  '@sparticuz/chromium': '^148.0.0',
+  '@sparticuz/chromium': '^149.0.0',
   '@t3-oss/env-core': '^0.13.11',
-  'playwright-core': '^1.60.0',
+  'playwright-core': '^1.61.1',
   zod: '^4.4.3',
   ...ELYSIA_TEMPLATE_DEPENDENCIES,
 } as const;
 
 const SERVERLESS_PLAYWRIGHT_TEMPLATE_DEV_DEPENDENCIES = {
   ...BUN_TEMPLATE_DEV_DEPENDENCIES,
-  playwright: '^1.60.0',
+  playwright: '^1.61.1',
 } as const;
 
 export const gitignore = `# Dependencies
@@ -246,25 +246,35 @@ function updateDownloadedNodePackage(
 
 function updatePythonFastApiDependencies(targetDir: string) {
   const pyprojectPath = path.join(targetDir, 'pyproject.toml');
-  replaceInFile(pyprojectPath, '"fastapi>=0.133.1"', '"fastapi>=0.136.3"');
-  replaceInFile(pyprojectPath, '"uvicorn>=0.41.0"', '"uvicorn>=0.48.0"');
+  replaceInFile(pyprojectPath, '"fastapi>=0.133.1"', '"fastapi>=0.139.0"');
+  replaceInFile(pyprojectPath, '"uvicorn>=0.41.0"', '"uvicorn>=0.51.0"');
 }
 
 function updateGoFiberDependencies(targetDir: string) {
   const goModPath = path.join(targetDir, 'go.mod');
   const replacements: Record<string, string> = {
-    'github.com/gofiber/fiber/v3 v3.0.0': 'github.com/gofiber/fiber/v3 v3.3.0',
-    'github.com/andybalholm/brotli v1.2.0': 'github.com/andybalholm/brotli v1.2.1',
-    'github.com/gofiber/schema v1.6.0': 'github.com/gofiber/schema v1.7.1',
-    'github.com/gofiber/utils/v2 v2.0.0': 'github.com/gofiber/utils/v2 v2.0.6',
-    'github.com/klauspost/compress v1.18.3': 'github.com/klauspost/compress v1.18.6',
+    'github.com/gofiber/fiber/v3 v3.0.0': 'github.com/gofiber/fiber/v3 v3.4.0',
+    'github.com/gofiber/fiber/v3 v3.3.0': 'github.com/gofiber/fiber/v3 v3.4.0',
+    'github.com/andybalholm/brotli v1.2.0': 'github.com/andybalholm/brotli v1.2.2',
+    'github.com/andybalholm/brotli v1.2.1': 'github.com/andybalholm/brotli v1.2.2',
+    'github.com/gofiber/schema v1.6.0': 'github.com/gofiber/schema v1.8.1',
+    'github.com/gofiber/schema v1.7.1': 'github.com/gofiber/schema v1.8.1',
+    'github.com/gofiber/utils/v2 v2.0.0': 'github.com/gofiber/utils/v2 v2.1.1',
+    'github.com/gofiber/utils/v2 v2.0.6': 'github.com/gofiber/utils/v2 v2.1.1',
+    'github.com/klauspost/compress v1.18.3': 'github.com/klauspost/compress v1.19.0',
+    'github.com/klauspost/compress v1.18.6': 'github.com/klauspost/compress v1.19.0',
     'github.com/mattn/go-isatty v0.0.20': 'github.com/mattn/go-isatty v0.0.22',
     'github.com/tinylib/msgp v1.6.3': 'github.com/tinylib/msgp v1.6.4',
-    'github.com/valyala/fasthttp v1.69.0': 'github.com/valyala/fasthttp v1.71.0',
-    'golang.org/x/crypto v0.47.0': 'golang.org/x/crypto v0.52.0',
-    'golang.org/x/net v0.49.0': 'golang.org/x/net v0.55.0',
-    'golang.org/x/sys v0.40.0': 'golang.org/x/sys v0.45.0',
-    'golang.org/x/text v0.33.0': 'golang.org/x/text v0.37.0',
+    'github.com/valyala/fasthttp v1.69.0': 'github.com/valyala/fasthttp v1.72.0',
+    'github.com/valyala/fasthttp v1.71.0': 'github.com/valyala/fasthttp v1.72.0',
+    'golang.org/x/crypto v0.47.0': 'golang.org/x/crypto v0.54.0',
+    'golang.org/x/crypto v0.52.0': 'golang.org/x/crypto v0.54.0',
+    'golang.org/x/net v0.49.0': 'golang.org/x/net v0.57.0',
+    'golang.org/x/net v0.55.0': 'golang.org/x/net v0.57.0',
+    'golang.org/x/sys v0.40.0': 'golang.org/x/sys v0.47.0',
+    'golang.org/x/sys v0.45.0': 'golang.org/x/sys v0.47.0',
+    'golang.org/x/text v0.33.0': 'golang.org/x/text v0.40.0',
+    'golang.org/x/text v0.37.0': 'golang.org/x/text v0.40.0',
   };
 
   for (const [currentVersion, nextVersion] of Object.entries(replacements)) {
@@ -278,7 +288,8 @@ function updateRustAxumDependencies(targetDir: string) {
     'axum = "0.8.8"': 'axum = "0.8.9"',
     'serde_json = "1.0.149"': 'serde_json = "1.0.150"',
     'tokio = { version = "1.49.0", features = ["full"] }': 'tokio = { version = "1.52.3", features = ["full"] }',
-    'vercel_runtime = { version = "2.1.0", features = ["axum"] }': 'vercel_runtime = { version = "2.2.0", features = ["axum"] }',
+    'vercel_runtime = { version = "2.1.0", features = ["axum"] }': 'vercel_runtime = { version = "2.4.0", features = ["axum"] }',
+    'vercel_runtime = { version = "2.2.0", features = ["axum"] }': 'vercel_runtime = { version = "2.4.0", features = ["axum"] }',
     'dotenvy = "0.15"': 'dotenvy = "0.15.7"',
     'tower-http = { version = "0.6.8", features = ["cors"] }': 'tower-http = { version = "0.6.11", features = ["cors"] }',
   };
