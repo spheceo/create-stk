@@ -21,7 +21,7 @@
   ],
   "overrides": {
     "picomatch": "4.0.5",
-    "postcss": "8.5.16",
+    "postcss": "8.5.18",
     "rollup": "4.62.2",
     "vite": "8.1.4"
   },
