@@ -19,11 +19,11 @@ const PYTHON_TEMPLATE_DESCRIPTION = 'This is an empty template.';
 
 const SCAFFOLD_PACKAGE_VERSIONS = {
   createNextApp: '16.2.10',
-  createNuxt: '3.36.1',
+  createNuxt: '3.37.0',
   sv: '0.16.3',
-  portless: '^0.15.1',
-  nuxtTailwindcss: 'tailwindcss@^4.3.2',
-  nuxtTailwindcssVite: '@tailwindcss/vite@^4.3.2',
+  portless: '^0.15.4',
+  nuxtTailwindcss: 'tailwindcss@^4.3.3',
+  nuxtTailwindcssVite: '@tailwindcss/vite@^4.3.3',
   nodeTypes: '@types/node@^25.9.5',
   dotenv: 'dotenv@^17.4.2',
   tsx: 'tsx@^4.23.1',
@@ -246,7 +246,7 @@ function updateDownloadedNodePackage(
 
 function updatePythonFastApiDependencies(targetDir: string) {
   const pyprojectPath = path.join(targetDir, 'pyproject.toml');
-  replaceInFile(pyprojectPath, '"fastapi>=0.133.1"', '"fastapi>=0.139.0"');
+  replaceInFile(pyprojectPath, '"fastapi>=0.133.1"', '"fastapi>=0.139.2"');
   replaceInFile(pyprojectPath, '"uvicorn>=0.41.0"', '"uvicorn>=0.51.0"');
 }
 
@@ -259,9 +259,10 @@ function updateGoFiberDependencies(targetDir: string) {
     'github.com/andybalholm/brotli v1.2.1': 'github.com/andybalholm/brotli v1.2.2',
     'github.com/gofiber/schema v1.6.0': 'github.com/gofiber/schema v1.8.1',
     'github.com/gofiber/schema v1.7.1': 'github.com/gofiber/schema v1.8.1',
-    'github.com/gofiber/utils/v2 v2.0.0': 'github.com/gofiber/utils/v2 v2.1.2',
-    'github.com/gofiber/utils/v2 v2.0.6': 'github.com/gofiber/utils/v2 v2.1.2',
-    'github.com/gofiber/utils/v2 v2.1.1': 'github.com/gofiber/utils/v2 v2.1.2',
+    'github.com/gofiber/utils/v2 v2.0.0': 'github.com/gofiber/utils/v2 v2.2.0',
+    'github.com/gofiber/utils/v2 v2.0.6': 'github.com/gofiber/utils/v2 v2.2.0',
+    'github.com/gofiber/utils/v2 v2.1.1': 'github.com/gofiber/utils/v2 v2.2.0',
+    'github.com/gofiber/utils/v2 v2.1.2': 'github.com/gofiber/utils/v2 v2.2.0',
     'github.com/klauspost/compress v1.18.3': 'github.com/klauspost/compress v1.19.0',
     'github.com/klauspost/compress v1.18.6': 'github.com/klauspost/compress v1.19.0',
     'github.com/mattn/go-isatty v0.0.20': 'github.com/mattn/go-isatty v0.0.22',
@@ -288,7 +289,8 @@ function updateRustAxumDependencies(targetDir: string) {
   const replacements: Record<string, string> = {
     'axum = "0.8.8"': 'axum = "0.8.9"',
     'serde_json = "1.0.149"': 'serde_json = "1.0.150"',
-    'tokio = { version = "1.49.0", features = ["full"] }': 'tokio = { version = "1.52.3", features = ["full"] }',
+    'tokio = { version = "1.49.0", features = ["full"] }': 'tokio = { version = "1.53.0", features = ["full"] }',
+    'tokio = { version = "1.52.3", features = ["full"] }': 'tokio = { version = "1.53.0", features = ["full"] }',
     'vercel_runtime = { version = "2.1.0", features = ["axum"] }': 'vercel_runtime = { version = "2.4.0", features = ["axum"] }',
     'vercel_runtime = { version = "2.2.0", features = ["axum"] }': 'vercel_runtime = { version = "2.4.0", features = ["axum"] }',
     'dotenvy = "0.15"': 'dotenvy = "0.15.7"',
