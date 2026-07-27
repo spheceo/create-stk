@@ -18,9 +18,9 @@ const PYTHON_FASTAPI_TEMPLATE_SOURCE = 'gh:spheceo/python-fast-template';
 const PYTHON_TEMPLATE_DESCRIPTION = 'This is an empty template.';
 
 const SCAFFOLD_PACKAGE_VERSIONS = {
-  createNextApp: '16.2.10',
+  createNextApp: '16.2.12',
   createNuxt: '3.37.0',
-  sv: '0.16.3',
+  sv: '0.16.6',
   portless: '^0.15.4',
   nuxtTailwindcss: 'tailwindcss@^4.3.3',
   nuxtTailwindcssVite: '@tailwindcss/vite@^4.3.3',
@@ -44,14 +44,14 @@ const BUN_TEMPLATE_DEV_DEPENDENCIES = {
 const SERVERLESS_PLAYWRIGHT_TEMPLATE_DEPENDENCIES = {
   '@sparticuz/chromium': '^149.0.0',
   '@t3-oss/env-core': '^0.13.11',
-  'playwright-core': '^1.61.1',
+  'playwright-core': '^1.62.0',
   zod: '^4.4.3',
   ...ELYSIA_TEMPLATE_DEPENDENCIES,
 } as const;
 
 const SERVERLESS_PLAYWRIGHT_TEMPLATE_DEV_DEPENDENCIES = {
   ...BUN_TEMPLATE_DEV_DEPENDENCIES,
-  playwright: '^1.61.1',
+  playwright: '^1.62.0',
 } as const;
 
 export const gitignore = `# Dependencies
@@ -247,6 +247,7 @@ function updateDownloadedNodePackage(
 function updatePythonFastApiDependencies(targetDir: string) {
   const pyprojectPath = path.join(targetDir, 'pyproject.toml');
   replaceInFile(pyprojectPath, '"fastapi>=0.133.1"', '"fastapi>=0.139.2"');
+  replaceInFile(pyprojectPath, '"fastapi>=0.139.2"', '"fastapi>=0.140.0"');
   replaceInFile(pyprojectPath, '"uvicorn>=0.41.0"', '"uvicorn>=0.51.0"');
 }
 
@@ -257,15 +258,19 @@ function updateGoFiberDependencies(targetDir: string) {
     'github.com/gofiber/fiber/v3 v3.3.0': 'github.com/gofiber/fiber/v3 v3.4.0',
     'github.com/andybalholm/brotli v1.2.0': 'github.com/andybalholm/brotli v1.2.2',
     'github.com/andybalholm/brotli v1.2.1': 'github.com/andybalholm/brotli v1.2.2',
-    'github.com/gofiber/schema v1.6.0': 'github.com/gofiber/schema v1.8.1',
-    'github.com/gofiber/schema v1.7.1': 'github.com/gofiber/schema v1.8.1',
-    'github.com/gofiber/utils/v2 v2.0.0': 'github.com/gofiber/utils/v2 v2.2.0',
-    'github.com/gofiber/utils/v2 v2.0.6': 'github.com/gofiber/utils/v2 v2.2.0',
-    'github.com/gofiber/utils/v2 v2.1.1': 'github.com/gofiber/utils/v2 v2.2.0',
-    'github.com/gofiber/utils/v2 v2.1.2': 'github.com/gofiber/utils/v2 v2.2.0',
-    'github.com/klauspost/compress v1.18.3': 'github.com/klauspost/compress v1.19.0',
-    'github.com/klauspost/compress v1.18.6': 'github.com/klauspost/compress v1.19.0',
-    'github.com/mattn/go-isatty v0.0.20': 'github.com/mattn/go-isatty v0.0.22',
+    'github.com/gofiber/schema v1.6.0': 'github.com/gofiber/schema v1.8.3',
+    'github.com/gofiber/schema v1.7.1': 'github.com/gofiber/schema v1.8.3',
+    'github.com/gofiber/schema v1.8.1': 'github.com/gofiber/schema v1.8.3',
+    'github.com/gofiber/utils/v2 v2.0.0': 'github.com/gofiber/utils/v2 v2.4.0',
+    'github.com/gofiber/utils/v2 v2.0.6': 'github.com/gofiber/utils/v2 v2.4.0',
+    'github.com/gofiber/utils/v2 v2.1.1': 'github.com/gofiber/utils/v2 v2.4.0',
+    'github.com/gofiber/utils/v2 v2.1.2': 'github.com/gofiber/utils/v2 v2.4.0',
+    'github.com/gofiber/utils/v2 v2.2.0': 'github.com/gofiber/utils/v2 v2.4.0',
+    'github.com/klauspost/compress v1.18.3': 'github.com/klauspost/compress v1.19.1',
+    'github.com/klauspost/compress v1.18.6': 'github.com/klauspost/compress v1.19.1',
+    'github.com/klauspost/compress v1.19.0': 'github.com/klauspost/compress v1.19.1',
+    'github.com/mattn/go-isatty v0.0.20': 'github.com/mattn/go-isatty v0.0.24',
+    'github.com/mattn/go-isatty v0.0.22': 'github.com/mattn/go-isatty v0.0.24',
     'github.com/tinylib/msgp v1.6.3': 'github.com/tinylib/msgp v1.6.4',
     'github.com/valyala/fasthttp v1.69.0': 'github.com/valyala/fasthttp v1.72.0',
     'github.com/valyala/fasthttp v1.71.0': 'github.com/valyala/fasthttp v1.72.0',
@@ -288,9 +293,11 @@ function updateRustAxumDependencies(targetDir: string) {
   const cargoTomlPath = path.join(targetDir, 'Cargo.toml');
   const replacements: Record<string, string> = {
     'axum = "0.8.8"': 'axum = "0.8.9"',
-    'serde_json = "1.0.149"': 'serde_json = "1.0.150"',
-    'tokio = { version = "1.49.0", features = ["full"] }': 'tokio = { version = "1.53.0", features = ["full"] }',
-    'tokio = { version = "1.52.3", features = ["full"] }': 'tokio = { version = "1.53.0", features = ["full"] }',
+    'serde_json = "1.0.149"': 'serde_json = "1.0.151"',
+    'serde_json = "1.0.150"': 'serde_json = "1.0.151"',
+    'tokio = { version = "1.49.0", features = ["full"] }': 'tokio = { version = "1.53.1", features = ["full"] }',
+    'tokio = { version = "1.52.3", features = ["full"] }': 'tokio = { version = "1.53.1", features = ["full"] }',
+    'tokio = { version = "1.53.0", features = ["full"] }': 'tokio = { version = "1.53.1", features = ["full"] }',
     'vercel_runtime = { version = "2.1.0", features = ["axum"] }': 'vercel_runtime = { version = "2.4.0", features = ["axum"] }',
     'vercel_runtime = { version = "2.2.0", features = ["axum"] }': 'vercel_runtime = { version = "2.4.0", features = ["axum"] }',
     'dotenvy = "0.15"': 'dotenvy = "0.15.7"',
