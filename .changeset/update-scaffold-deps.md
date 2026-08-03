@@ -2,4 +2,4 @@
 "create-stk": patch
 ---
 
-Update scaffold dependency pins: Next.js 16.2.12, sv 0.16.6, Playwright 1.62.0, FastAPI 0.140.0, and Go/Rust template bumps.
+Update scaffold dependency pins: sv 0.17.0, Playwright 1.62.1, FastAPI 0.141.1, uvicorn 0.52.1, and Go template bumps.

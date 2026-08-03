@@ -20,13 +20,13 @@ const PYTHON_TEMPLATE_DESCRIPTION = 'This is an empty template.';
 const SCAFFOLD_PACKAGE_VERSIONS = {
   createNextApp: '16.2.12',
   createNuxt: '3.37.0',
-  sv: '0.16.6',
-  portless: '^0.15.4',
+  sv: '0.17.0',
+  portless: '^0.15.5',
   nuxtTailwindcss: 'tailwindcss@^4.3.3',
   nuxtTailwindcssVite: '@tailwindcss/vite@^4.3.3',
   nodeTypes: '@types/node@^25.9.5',
   dotenv: 'dotenv@^17.4.2',
-  tsx: 'tsx@^4.23.1',
+  tsx: 'tsx@^4.23.5',
   typescript: 'typescript@^6.0.3',
   svelteAdapterBun: 'svelte-adapter-bun@^1.0.1',
 } as const;
@@ -44,14 +44,14 @@ const BUN_TEMPLATE_DEV_DEPENDENCIES = {
 const SERVERLESS_PLAYWRIGHT_TEMPLATE_DEPENDENCIES = {
   '@sparticuz/chromium': '^149.0.0',
   '@t3-oss/env-core': '^0.13.11',
-  'playwright-core': '^1.62.0',
+  'playwright-core': '^1.62.1',
   zod: '^4.4.3',
   ...ELYSIA_TEMPLATE_DEPENDENCIES,
 } as const;
 
 const SERVERLESS_PLAYWRIGHT_TEMPLATE_DEV_DEPENDENCIES = {
   ...BUN_TEMPLATE_DEV_DEPENDENCIES,
-  playwright: '^1.62.0',
+  playwright: '^1.62.1',
 } as const;
 
 export const gitignore = `# Dependencies
@@ -248,7 +248,9 @@ function updatePythonFastApiDependencies(targetDir: string) {
   const pyprojectPath = path.join(targetDir, 'pyproject.toml');
   replaceInFile(pyprojectPath, '"fastapi>=0.133.1"', '"fastapi>=0.139.2"');
   replaceInFile(pyprojectPath, '"fastapi>=0.139.2"', '"fastapi>=0.140.0"');
+  replaceInFile(pyprojectPath, '"fastapi>=0.140.0"', '"fastapi>=0.141.1"');
   replaceInFile(pyprojectPath, '"uvicorn>=0.41.0"', '"uvicorn>=0.51.0"');
+  replaceInFile(pyprojectPath, '"uvicorn>=0.51.0"', '"uvicorn>=0.52.1"');
 }
 
 function updateGoFiberDependencies(targetDir: string) {
@@ -266,6 +268,7 @@ function updateGoFiberDependencies(targetDir: string) {
     'github.com/gofiber/utils/v2 v2.1.1': 'github.com/gofiber/utils/v2 v2.4.0',
     'github.com/gofiber/utils/v2 v2.1.2': 'github.com/gofiber/utils/v2 v2.4.0',
     'github.com/gofiber/utils/v2 v2.2.0': 'github.com/gofiber/utils/v2 v2.4.0',
+    'github.com/gofiber/utils/v2 v2.4.0': 'github.com/gofiber/utils/v2 v2.4.1',
     'github.com/klauspost/compress v1.18.3': 'github.com/klauspost/compress v1.19.1',
     'github.com/klauspost/compress v1.18.6': 'github.com/klauspost/compress v1.19.1',
     'github.com/klauspost/compress v1.19.0': 'github.com/klauspost/compress v1.19.1',
@@ -274,6 +277,7 @@ function updateGoFiberDependencies(targetDir: string) {
     'github.com/tinylib/msgp v1.6.3': 'github.com/tinylib/msgp v1.6.4',
     'github.com/valyala/fasthttp v1.69.0': 'github.com/valyala/fasthttp v1.72.0',
     'github.com/valyala/fasthttp v1.71.0': 'github.com/valyala/fasthttp v1.72.0',
+    'github.com/valyala/fasthttp v1.72.0': 'github.com/valyala/fasthttp v1.73.0',
     'golang.org/x/crypto v0.47.0': 'golang.org/x/crypto v0.54.0',
     'golang.org/x/crypto v0.52.0': 'golang.org/x/crypto v0.54.0',
     'golang.org/x/net v0.49.0': 'golang.org/x/net v0.57.0',
